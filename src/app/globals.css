@@ -49,6 +49,10 @@ select {
   font-size: 12px;
 }
 
+.filepond--credits {
+  display: none;
+}
+
 
 
 

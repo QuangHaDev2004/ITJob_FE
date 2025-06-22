@@ -1,8 +1,18 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
-
 import JustValidate from "just-validate";
-import { useEffect } from "react"
+import { useEffect } from "react";
+import { FilePond, registerPlugin } from 'react-filepond';
+import 'filepond/dist/filepond.min.css';
+import FilePondPluginImagePreview from 'filepond-plugin-image-preview';
+import 'filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css';
+import FilePondPluginFileValidateType from 'filepond-plugin-file-validate-type';
+
+// Đăng ký plugin
+registerPlugin(
+  FilePondPluginImagePreview,
+  FilePondPluginFileValidateType
+)
 
 export const FormProfile = () => {
   useEffect(() => {
@@ -61,12 +71,21 @@ export const FormProfile = () => {
           <label htmlFor="logo" className="font-[500] text-[14px] text-black mb-[5px] block">
             Logo
           </label>
-          <input
+          <FilePond
+            name="logo"
+            allowMultiple={false} // Chỉ chọn 1 ảnh
+            allowRemove={true} // Cho phép xóa ảnh
+            labelIdle="+"
+            acceptedFileTypes={['image/*']}
+            // files={logos}
+            // onupdatefiles={setLogos}
+          />
+          {/* <input
             id="logo"
             name="logo"
             type="file"
             className="file:py-[12px] w-full border border-[#DEDEDE] rounded-[4px] px-[20px] h-[46px] font-[500] text-[14px] text-black"
-          />
+          /> */}
         </div>
         <div className="">
           <label htmlFor="city" className="font-[500] text-[14px] text-black mb-[5px] block">

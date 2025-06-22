@@ -1,7 +1,18 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
-import JustValidate from "just-validate"
-import { useEffect } from "react"
+import JustValidate from "just-validate";
+import { useEffect } from "react";
+import { FilePond, registerPlugin } from 'react-filepond';
+import 'filepond/dist/filepond.min.css';
+import FilePondPluginImagePreview from 'filepond-plugin-image-preview';
+import 'filepond-plugin-image-preview/dist/filepond-plugin-image-preview.css';
+import FilePondPluginFileValidateType from 'filepond-plugin-file-validate-type';
+
+// Đăng ký plugin
+registerPlugin(
+  FilePondPluginImagePreview,
+  FilePondPluginFileValidateType
+)
 
 export const FormCreate = () => {
   useEffect(() => {
@@ -129,12 +140,22 @@ export const FormCreate = () => {
           <label htmlFor="images" className="font-[500] text-[14px] text-black mb-[5px] block">
             Danh sách ảnh
           </label>
-          <input
+          <FilePond
+            name="images"
+            allowMultiple={true} // Cho phép chọn nhiều file
+            allowRemove={true} // Cho phép xóa ảnh
+            labelIdle="+"
+            acceptedFileTypes={['image/*']}
+            // files={images}
+            // onupdatefiles={setImages}
+            maxFiles={8}
+          />
+          {/* <input
             id="images"
             name="images"
             type="file"
             className="file:py-[12px] w-full border border-[#DEDEDE] rounded-[4px] px-[20px] h-[46px] font-[500] text-[14px] text-black"
-          />
+          /> */}
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="description" className="font-[500] text-[14px] text-black mb-[5px] block">
